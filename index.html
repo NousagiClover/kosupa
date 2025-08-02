@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>コスパ率計算ツール</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.4rem;
+      border: 1px solid #ccc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 1.5rem;
+      border: none;
+      background: #0078d4;
+      color: white;
+      font-size: 1rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #005ea1;
+    }
+    .result {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>コスパ率計算</h1>
+    <label for="price">価格（円）</label>
+    <input type="number" id="price" placeholder="例: 50000" />
+
+    <label for="performance">性能スコア</label>
+    <input type="number" id="performance" placeholder="例: 250" />
+
+    <button onclick="calculate()">計算する</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const price = parseFloat(document.getElementById("price").value);
+      const performance = parseFloat(document.getElementById("performance").value);
+      const resultEl = document.getElementById("result");
+
+      if (isNaN(price) || isNaN(performance) || price <= 0) {
+        resultEl.textContent = "正しい値を入力してください";
+        return;
+      }
+
+      const costPerformance = performance / price;
+      resultEl.textContent = `コスパ率: ${costPerformance.toFixed(4)} （性能/円）`;
+    }
+  </script>
+</body>
+</html>
